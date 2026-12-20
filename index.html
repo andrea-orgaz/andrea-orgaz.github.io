@@ -34,6 +34,10 @@
     <link rel="stylesheet" href="fondo.css" />
     <script>
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      const navigation = performance.getEntriesByType("navigation")[0];
+      if (navigation?.type === "reload" && location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
       window.addEventListener(
         "pageshow",
         () => requestAnimationFrame(() => window.scrollTo(0, 0)),
@@ -357,9 +361,25 @@
         },
         logos: {
           title: "Logos",
+          link: false,
           text: "Diseño de logotipos y marca.",
           items: [
-            // { title: "Nombre del proyecto", category: "Logo", node: "", cover: "" },
+            {
+              title: "Over Impulse",
+              cover: "logo/over-impulse.jpg",
+            },
+            {
+              title: "Estilistas Cardán 21",
+              cover: "logo/estilistas-cardan.jpg",
+            },
+            {
+              title: "Creative Padel",
+              cover: "logo/creative-padel.jpg",
+            },
+            {
+              title: "Yummy Smash",
+              cover: "logo/yummy-smash-burger.jpg",
+            },
           ],
         },
         editorial: {
