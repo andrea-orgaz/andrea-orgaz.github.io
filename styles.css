@@ -170,7 +170,14 @@ dialog::backdrop { background: rgba(5, 4, 18, .82); backdrop-filter: blur(4px); 
 .contact .lists { grid-template-columns: minmax(0, 420px); margin-top: 36px; padding-top: 0; border-top: 0; }
 .mail { display: inline-block; margin-top: 30px; font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 3.6vw, 2.4rem); text-decoration: none; border-bottom: 2px solid var(--coral); word-break: break-word; }
 .mail:hover { color: var(--coral); }
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 18px 0; margin-top: 70px; }
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+  margin-top: 70px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
 .marquee div { display: flex; gap: 48px; width: max-content; animation: slide 28s linear infinite; font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--muted); }
 @keyframes slide { to { transform: translateX(-50%); } }
 .legal { margin-top: 36px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .85rem; color: var(--muted); }
