@@ -31,6 +31,14 @@
     />
 
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.addEventListener(
+        "pageshow",
+        () => requestAnimationFrame(() => window.scrollTo(0, 0)),
+        { once: true },
+      );
+    </script>
   </head>
 
   <body>
@@ -298,13 +306,6 @@
       const FIGMA_FILE_KEY = "0r7vNfZTZKHXwBpeBNJ60U";
       const FIGMA_FILE_NAME = "Sin-t%C3%ADtulo";
       // const FULL_NODE = "0-1"; // el portfolio entero (botón "Portfolio en Figma")
-
-      /* Cada proyecto es UN diseño de tu Figma (un frame o una diapositiva).
-     - node:  el node-id del frame. En Figma: clic derecho sobre el frame >
-              Copy link > copia lo que va después de "node-id=" (ej. "12-345").
-     - cover: imagen de portada opcional (ej. "img/branding-cafe.jpg").
-              Expórtala desde Figma (PNG/JPG) y súbela a la carpeta img/.
-     Las secciones sin proyectos muestran un aviso de "Próximamente". */
       const PROJECTS = {
         branding: {
           title: "Branding",
