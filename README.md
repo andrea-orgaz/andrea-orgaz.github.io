@@ -1,7 +1,5 @@
 # 🎨 Portfolio de Diseño Gráfico — Andrea Orgaz
 
----
-
 ### 👋 ¡Hola! Soy Andrea Orgaz, Diseñadora Gráfico
 Especializado en **identidad visual, branding, diseño editorial y sistemas visuales digitales**. Combino criterio estético y estrategia para transformar ideas en marcas claras, coherentes y memorables.
 
