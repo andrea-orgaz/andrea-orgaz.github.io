@@ -36,7 +36,7 @@ button { font: inherit; color: inherit; }
 }
 .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-style: italic; font-size: 1.4rem; text-decoration: none; }
-.brand-logo { height: 44px; width: auto; display: block; margin-bottom: 20px; }
+.brand-logo { height: 44px; width: auto; display: block; margin-bottom: 15px; }
 .nav { display: flex; gap: 30px; }
 .nav a { text-decoration: none; font-size: .93rem; font-weight: 500; color: var(--muted); padding: 4px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .nav a:hover { color: #fff; border-bottom-color: var(--coral); }
