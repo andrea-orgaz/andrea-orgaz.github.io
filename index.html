@@ -31,6 +31,7 @@
     />
 
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="fondo.css" />
     <script>
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       window.addEventListener(
@@ -246,21 +247,18 @@
               </li>
             </ul>
           </div>
-
+        </div>
           <div class="marquee" aria-hidden="true">
-            <div>
-              <span>Branding</span><span>Editorial</span><span>Packaging</span
-              ><span>UX/UI</span><span>Identidad visual</span>
-              <span>Branding</span><span>Editorial</span><span>Packaging</span
-              ><span>UX/UI</span><span>Identidad visual</span>
+            <div class="marquee-group"><span>Branding</span><span>Editorial</span><span>Packaging</span><span>UX/UI</span><span>Identidad visual</span></div>
+            <div class="marquee-group"><span>Branding</span><span>Editorial</span><span>Packaging</span><span>UX/UI</span><span>Identidad visual</span></div>
+          </div>
+          <div class="wrap">
+            <div class="legal">
+              <span>© 2026 Andrea Orgaz. Diseñadora gráfica y UX/UI.</span>
+              <span>Madrid, España</span>
             </div>
           </div>
-
-          <div class="legal">
-            <span>© 2026 Andrea Orgaz. Diseñadora gráfica y UX/UI.</span>
-            <span>Madrid, España</span>
-          </div>
-        </div>
+          
       </section>
     </main>
 
@@ -344,7 +342,7 @@
         editorial: {
           title: "Editorial",
           link: false,
-          text: "Libros, catálogos y revistas.",
+          text: "Libros, publicaciones, revistas y carteles.",
           items: [
             {
               title: "Libro Mujeres",
@@ -354,17 +352,17 @@
             {
               title: "Relatos del Sol Naciente",
               category: "Libros",
-              cover: "editorial/libro.jpg",
+              cover: "editorial/editorial-libro.jpg",
             },
             {
               title: "Matrix around the world",
               category: "Folletos",
-              cover: "editorial/folleto_matrix_montaje.png",
+              cover: "editorial/editorial-matrix.jpg",
             },
             {
               title: "Triptico Loreal",
               category: "Folletos",
-              cover: "editorial/triptico-loreal.png",
+              cover: "editorial/editorial-loreal.jpg",
             },
             {
               title: "El futuro lo escribimos juntos",
@@ -374,7 +372,17 @@
             {
               title: "Encuentro",
               category: "Revistas",
-              cover: "editorial/revista_encuentro_escritorio.png",
+              cover: "editorial/editorial-revista.jpg",
+            },
+            {
+              title: "Garantía Profesional",
+              category: "Carteles",
+              cover: "editorial/cartel_1.png",
+            },
+            {
+              title: "Plan de discapacidad",
+              category: "Carteles",
+              cover: "editorial/cartel_2.png",
             },
           ],
         },

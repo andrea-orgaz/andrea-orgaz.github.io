@@ -1,0 +1,240 @@
+
+/* ===================================================================
+   FONDO DECORATIVO
+   Solo CSS, con los colores de la web (cobalto, magenta y coral).
+   - Figuras: solo línea fina con degradado, en los márgenes.
+   - Fondo: degradados suaves de color, como la portada.
+   Todo va detrás del contenido y sin bloquear clics.
+   Para quitarlo, borra el <link> de este archivo en index.html.
+   =================================================================== */
+
+:root {
+  /* Figuras de línea fina con degradado cobalto > magenta > coral */
+  --ln-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231a0cff'/%3E%3Cstop offset='.55' stop-color='%23d43fe0'/%3E%3Cstop offset='1' stop-color='%23ff8a5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='98' fill='none' stroke='url(%23g)' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --ln-triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231a0cff'/%3E%3Cstop offset='.55' stop-color='%23d43fe0'/%3E%3Cstop offset='1' stop-color='%23ff8a5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='100,4 196,196 4,196' fill='none' stroke='url(%23g)' stroke-width='1.6' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --ln-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231a0cff'/%3E%3Cstop offset='.55' stop-color='%23d43fe0'/%3E%3Cstop offset='1' stop-color='%23ff8a5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='192' height='192' rx='38' fill='none' stroke='url(%23g)' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --ln-capsule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a5c'/%3E%3Cstop offset='.5' stop-color='%23d43fe0'/%3E%3Cstop offset='1' stop-color='%231a0cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='96' height='296' rx='48' fill='none' stroke='url(%23g)' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Las secciones pasan a ser "lienzos": lo decorativo queda detrás del contenido */
+section { position: relative; overflow: hidden; isolation: isolate; --s: 270px; }
+section > .wrap { position: relative; }
+
+section::before,
+section::after { content: ""; position: absolute; pointer-events: none; z-index: -1; }
+
+/* Capa 1: degradados de color (cada sección define los suyos) */
+section::before { inset: 0; }
+
+/* Capa 2: una figura de línea por sección (cada una define su forma y su sitio) */
+section::after {
+  width: var(--s);
+  height: var(--s);
+  opacity: .55;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Portada ---------- */
+.hero {
+  --hs: 320px;
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(212, 63, 224, .30), transparent 45%),
+    radial-gradient(circle at 22% 0%, rgba(26, 12, 255, .35), transparent 42%),
+    linear-gradient(115deg, transparent 45%, rgba(212, 63, 224, .09) 60%, transparent 76%);
+}
+.hero .wrap { position: relative; }
+
+/* círculo de línea a la derecha */
+.hero .wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -150px;
+  top: 30px;
+  width: var(--hs);
+  height: var(--hs);
+  pointer-events: none;
+  background: var(--ln-circle) center / 100% 100% no-repeat;
+  opacity: .55;
+}
+/* triángulo de línea en la esquina de abajo a la derecha */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -50px;
+  bottom: -70px;
+  width: 240px;
+  height: 240px;
+  pointer-events: none;
+  background: var(--ln-triangle) center / 100% 100% no-repeat;
+  transform: rotate(14deg);
+  opacity: .55;
+}
+/* guías de maquetación: seis columnas casi invisibles */
+.hero .wrap::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60px 0 -80px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .06) 0 1px, transparent 1px calc(100% / 6));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 65%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 30%, #000 65%, transparent);
+}
+/* puntos bajo los botones, en el espacio vacío de la portada */
+.hero .cta { position: relative; }
+.hero .cta::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 78px;
+  width: 300px;
+  height: 100px;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .28) 1.5px, transparent 1.8px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+          mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
+/* ---------- Sobre mí ---------- */
+#sobre-mi::before {
+  background:
+    radial-gradient(circle at 0% 20%, rgba(212, 63, 224, .38), transparent 42%),
+    radial-gradient(circle at 100% 85%, rgba(26, 12, 255, .45), transparent 45%),
+    radial-gradient(circle at 70% 0%, rgba(255, 138, 92, .16), transparent 35%),
+    linear-gradient(120deg, transparent 40%, rgba(212, 63, 224, .08) 58%, transparent 76%);
+}
+#sobre-mi::after {
+  left: calc(var(--s) * -.58);
+  top: 28%;
+  background-image: var(--ln-circle);
+}
+/* puntos detrás de la foto */
+.about-grid { position: relative; }
+.about-grid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -40px;
+  bottom: -50px;
+  width: 320px;
+  height: 240px;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .26) 1.5px, transparent 1.8px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+          mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
+/* ---------- Contenidos ---------- */
+.index::before {
+  background:
+    radial-gradient(circle at 100% 10%, rgba(26, 12, 255, .55), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(212, 63, 224, .32), transparent 45%),
+    radial-gradient(circle at 50% 120%, rgba(255, 138, 92, .18), transparent 40%);
+}
+.index::after {
+  right: calc(var(--s) * -.5);
+  top: 18%;
+  width: calc(var(--s) * .85);
+  height: calc(var(--s) * .85);
+  transform: rotate(18deg);
+  background-image: var(--ln-square);
+}
+
+/* ---------- Áreas (Branding, Logos, Editorial, Packaging) ---------- */
+.area:nth-of-type(odd)::before {
+  background:
+    radial-gradient(circle at 100% 5%, rgba(212, 63, 224, .30), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(26, 12, 255, .40), transparent 45%),
+    radial-gradient(circle at 60% 110%, rgba(255, 138, 92, .14), transparent 40%);
+}
+.area:nth-of-type(even)::before {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 138, 92, .20), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(212, 63, 224, .32), transparent 45%),
+    radial-gradient(circle at 30% 110%, rgba(26, 12, 255, .28), transparent 42%);
+}
+/* áreas impares: triángulo de línea en el margen derecho */
+.area:nth-of-type(odd)::after {
+  right: calc(var(--s) * -.4);
+  bottom: 10%;
+  background-image: var(--ln-triangle);
+}
+/* áreas pares: cápsula de línea girada en el margen izquierdo */
+.area:nth-of-type(even)::after {
+  left: calc(var(--s) * -.1);
+  top: 8%;
+  width: calc(var(--s) * .34);
+  height: var(--s);
+  transform: rotate(24deg);
+  background-image: var(--ln-capsule);
+}
+
+/* esquinas blancas, como el marco de la portada */
+.area .wrap::before,
+.area .wrap::after {
+  content: "";
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border: 3px solid rgba(255, 255, 255, .45);
+  pointer-events: none;
+}
+.area .wrap::before { top: -26px; left: -20px; border-right: 0; border-bottom: 0; }
+.area .wrap::after { bottom: -14px; right: -20px; border-left: 0; border-top: 0; }
+
+/* número grande en contorno detrás del título de cada área */
+#areas { counter-reset: area; }
+.area { counter-increment: area; }
+.area-head { position: relative; }
+.area-head::before {
+  content: counter(area, decimal-leading-zero);
+  position: absolute;
+  z-index: -1;
+  left: -6px;
+  top: -54px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(6rem, 16vw, 10.5rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, .10);
+  pointer-events: none;
+}
+
+/* ---------- Contacto ---------- */
+.contact::before {
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(26, 12, 255, .65), transparent 55%),
+    radial-gradient(circle at 90% 70%, rgba(212, 63, 224, .38), transparent 45%),
+    radial-gradient(circle at 15% 100%, rgba(255, 138, 92, .32), transparent 40%),
+    radial-gradient(circle at 70% 0%, rgba(26, 12, 255, .25), transparent 40%);
+}
+.contact::after {
+  right: calc(var(--s) * -.3);
+  top: 6%;
+  width: calc(var(--s) * 1.1);
+  height: calc(var(--s) * 1.1);
+  background-image: var(--ln-circle);
+}
+
+/* ---------- Pantallas más estrechas: líneas más pequeñas y suaves ---------- */
+@media (max-width: 1100px) {
+  section { --s: 200px; }
+  .hero { --hs: 240px; }
+  section::after,
+  .hero .wrap::before,
+  .hero::after { opacity: .35; }
+}
+@media (max-width: 820px) {
+  section { --s: 160px; }
+  .hero { --hs: 190px; }
+  .hero .wrap::before { right: -110px; top: 0; }
+  .hero::after { width: 160px; height: 160px; }
+  .hero .cta::after,
+  .about-grid::after { display: none; }
+}
