@@ -28,5 +28,5 @@ Especializado en **identidad visual, branding, diseño editorial y sistemas visu
 
 ### 📬 Contacto directo
 * ✉️ **Email:** andreaorgaz11@gmail.com
-* 💼 **LinkedIn:** [[https://linkedin.com](https://linkedin.com)](https://www.linkedin.com/in/andrea-orgaz-ov/)
-* 🌐 **Web completa:** [[andrea-orgaz.github.io](https://github.io)](https://andrea-orgaz.github.io)
+* 💼 **LinkedIn:** https://www.linkedin.com/in/andrea-orgaz-ov/
+* 🌐 **Web completa:** https://andrea-orgaz.github.io
