@@ -1,10 +1,5 @@
 # 🎨 Portfolio de Diseño Gráfico — Andrea Orgaz
 
-[![Ver Portfolio Web](https://shields.io🌐_Ver_Portfolio_Online-000000?style=for-the-badge&logo=githubpages&logoColor=white)](https://github.io)
-[![Figma](https://shields.io)](https://figma.com)
-[![LinkedIn](https://shields.io)](https://linkedin.com)
-[![Behance](https://shields.io)](https://behance.net)
-
 ---
 
 ### 👋 ¡Hola! Soy Andrea Orgaz, Diseñadora Gráfico
