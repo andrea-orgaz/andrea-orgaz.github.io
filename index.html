@@ -1,246 +1,394 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Diseño Gráfico | Tu Nombre</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrea Orgaz – Diseñadora gráfica y UX/UI en Madrid</title>
+  <meta name="description" content="Portfolio de Andrea Orgaz, diseñadora gráfica y UX/UI en Madrid: branding, editorial, packaging e interfaces digitales.">
+  <meta name="theme-color" content="#1a0cff">
+  <meta property="og:title" content="Andrea Orgaz – Diseñadora gráfica y UX/UI">
+  <meta property="og:description" content="Branding, editorial, packaging e interfaces digitales. Explora mi portfolio interactivo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a0cff'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3Eao%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #0b0b0c;
-      --surface: #161618;
-      --border: #27272a;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #c084fc; /* Morado creativo */
+      --cobalt: #1a0cff;
+      --cobalt-deep: #0d05b8;
+      --lavender: #b8c4f8;
+      --paper: #eef0ff;
+      --ink: #0c0a3a;
+      --magenta: #d43fe0;
+      --coral: #ff8a5c;
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-      padding: 0 24px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
-    
-    /* Navegación */
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--cobalt);
+      color: #fff;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -12% -38% auto;
+      width: min(780px, 90vw);
+      aspect-ratio: 1;
+      background:
+        radial-gradient(circle at 30% 35%, var(--magenta) 0%, transparent 55%),
+        radial-gradient(circle at 70% 75%, var(--coral) 0%, transparent 50%);
+      filter: blur(40px);
+      opacity: .85;
+      z-index: -1;
+    }
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 28px 0;
-      border-bottom: 1px solid var(--border);
     }
-    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; }
+    .brand {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; }
     .nav-links a {
-      color: var(--muted);
       text-decoration: none;
-      margin-left: 24px;
-      font-size: 0.95rem;
-      transition: color 0.2s;
+      font-size: .95rem;
+      font-weight: 500;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { border-bottom-color: #fff; }
 
-    /* Hero / Presentación */
-    .hero { padding: 80px 0 60px; }
-    .badge {
+    .hero-body { padding: clamp(56px, 10vw, 120px) 0 clamp(72px, 12vw, 150px); }
+    .frame {
+      position: relative;
       display: inline-block;
-      background: rgba(192, 132, 252, 0.12);
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+      padding: clamp(18px, 3vw, 36px) clamp(22px, 4vw, 52px);
+      margin-left: clamp(0px, 1vw, 12px);
     }
+    .frame::before, .frame::after {
+      content: "";
+      position: absolute;
+      width: 42%;
+      height: 78%;
+      border: 4px solid #fff;
+    }
+    .frame::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+    .frame::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
     h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.4rem, 5vw, 4.2rem);
-      line-height: 1.08;
-      letter-spacing: -1.5px;
-      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(3.6rem, 13vw, 10.5rem);
+      line-height: .92;
+      letter-spacing: -.02em;
     }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.15rem;
-      max-width: 620px;
-      margin-bottom: 32px;
+    .hero-sub {
+      margin-top: 36px;
+      max-width: 34em;
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      font-weight: 500;
     }
-    .cta-group { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-sub strong { font-weight: 700; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
     .btn {
-      padding: 12px 24px;
-      border-radius: 8px;
-      text-decoration: none;
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 999px;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.2s, opacity 0.2s;
+      font-size: .98rem;
+      text-decoration: none;
+      transition: background .2s, color .2s, border-color .2s;
     }
-    .btn:hover { transform: translateY(-2px); opacity: 0.9; }
-    .btn-primary { background: var(--text); color: var(--bg); }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-solid { background: #fff; color: var(--cobalt); }
+    .btn-solid:hover { background: var(--ink); color: #fff; }
+    .btn-line { border: 2px solid #fff; color: #fff; }
+    .btn-line:hover { background: #fff; color: var(--cobalt); }
 
-    /* Grid de Proyectos */
-    .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.8rem;
-      margin: 40px 0 28px;
-    }
-    .grid {
+    /* ---------- Sobre mí ---------- */
+    .about { padding: clamp(72px, 10vw, 130px) 0; }
+    .about-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
-      margin-bottom: 70px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(32px, 6vw, 96px);
+      align-items: start;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color 0.25s, transform 0.25s;
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -.01em;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .card-thumb {
-      height: 200px;
-      background: linear-gradient(135deg, #27272a, #18181b);
+    .about p { max-width: 38em; color: #2a2870; }
+    .about p + p { margin-top: 16px; }
+    .tools {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .card-body { padding: 24px; }
-    .tags { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tag {
-      font-size: 0.75rem;
-      background: #27272a;
-      color: var(--muted);
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-    .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
-    .card-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    /* Visor Interactivo de Figma */
-    .figma-showcase {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 80px;
-    }
-    .figma-showcase iframe {
-      width: 100%;
-      height: 550px;
-      border: none;
-      border-radius: 10px;
-      margin-top: 16px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 0;
-      display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
+      gap: 10px;
+      margin-top: 28px;
+      list-style: none;
     }
-    footer a { color: var(--text); text-decoration: none; margin-left: 16px; }
+    .tools li {
+      padding: 8px 18px;
+      border: 1.5px solid var(--cobalt);
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    /* ---------- Áreas ---------- */
+    .areas { background: var(--lavender); padding: clamp(64px, 9vw, 110px) 0; }
+    .areas-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+    .areas-head p { max-width: 26em; color: #2a2870; }
+    .area-list { list-style: none; border-top: 2px solid var(--ink); }
+    .area-list li { border-bottom: 1px solid rgba(12, 10, 58, .35); }
+    .area {
+      all: unset;
+      box-sizing: border-box;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: baseline;
+      gap: 16px;
+      padding: 26px 8px;
+      cursor: pointer;
+      transition: background .2s, color .2s, padding .2s;
+    }
+    .area:hover, .area:focus-visible { background: var(--cobalt); color: #fff; padding-inline: 24px; }
+    .area:focus-visible { outline: 3px solid var(--coral); outline-offset: -3px; }
+    .area-name { font-family: var(--serif); font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.1; }
+    .area-desc { font-size: .98rem; font-weight: 500; }
+
+    /* ---------- Visor de Figma ---------- */
+    .viewer { padding: clamp(72px, 10vw, 130px) 0; scroll-margin-top: 0; }
+    .viewer-head { margin-bottom: 28px; max-width: 40em; }
+    .viewer-head p { margin-top: 14px; color: #2a2870; }
+    .viewer-frame {
+      position: relative;
+      background: var(--lavender);
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      min-height: 420px;
+      border: 2px solid var(--ink);
+    }
+    .viewer-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .viewer-loading {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-family: var(--serif); font-style: italic; font-size: 1.4rem;
+      color: var(--cobalt);
+    }
+    .viewer-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; align-items: center; }
+    .viewer-foot .btn-solid { background: var(--cobalt); color: #fff; }
+    .viewer-foot .btn-solid:hover { background: var(--ink); }
+    .viewer-foot small { color: #4a48a0; font-size: .85rem; }
+
+    /* ---------- Contacto ---------- */
+    .contact { background: var(--ink); color: #fff; padding: clamp(64px, 9vw, 120px) 0 40px; }
+    .contact h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); max-width: 14em; }
+    .mail {
+      display: inline-block;
+      margin-top: 32px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 3.6vw, 2.4rem);
+      text-decoration: none;
+      border-bottom: 2px solid var(--coral);
+    }
+    .mail:hover { color: var(--coral); }
+    .legal {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .2);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: .85rem; color: rgba(255, 255, 255, .7);
+    }
+
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .area { grid-template-columns: 1fr; gap: 4px; }
+      .nav-links { gap: 18px; }
+      .viewer-frame { aspect-ratio: 4 / 5; min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <div class="logo">TU NOMBRE.</div>
-      <div class="nav-links">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#figma-live">Figma Interactivo</a>
-        <a href="mailto:tuemail@ejemplo.com">Contacto</a>
-      </div>
-    </nav>
 
-    <section class="hero">
-      <span class="badge">● Disponible para trabajar / Freelance</span>
-      <h1>Diseñador Gráfico &amp; Visual Designer.</h1>
-      <p>Creo identidades visuales memorables, sistemas de marca, diseño editorial y piezas digitales centradas en comunicar con claridad e impacto.</p>
-      <div class="cta-group">
-        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-        <a href="https://figma.com" target="_blank" class="btn btn-secondary">Perfil de Figma ↗</a>
+  <header class="hero">
+    <div class="wrap">
+      <nav aria-label="Principal">
+        <a class="brand" href="#top">Andrea Orgaz</a>
+        <div class="nav-links">
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#areas">Áreas</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+
+      <div class="hero-body" id="top">
+        <div class="frame">
+          <h1>Port<br>folio</h1>
+        </div>
+        <p class="hero-sub">
+          Soy <strong>Andrea Orgaz</strong>, diseñadora gráfica y UX/UI en Madrid.
+          Más de diez años creando identidades, piezas editoriales, envases e interfaces.
+        </p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#portfolio">Ver el portfolio</a>
+          <a class="btn btn-line" href="mailto:andrea.orgaz@hotmail.com">Escríbeme</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="about" id="sobre-mi">
+      <div class="wrap about-grid">
+        <h2>Diseño que comunica claro y se ve bien.</h2>
+        <div>
+          <p>Me especializo en diseño gráfico, branding y UX/UI. Trabajo con Adobe Illustrator, Photoshop, InDesign y Figma, y llevo los proyectos desde la idea hasta la producción gráfica o el prototipo digital.</p>
+          <p>Mi punto fuerte es resolver problemas creativos: entender qué necesita cada proyecto y convertirlo en piezas visuales sólidas y funcionales, en papel y en pantalla.</p>
+          <ul class="tools" aria-label="Herramientas">
+            <li>Illustrator</li>
+            <li>Photoshop</li>
+            <li>InDesign</li>
+            <li>Figma</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <h2 id="proyectos" class="section-title">Proyectos seleccionados</h2>
-    <section class="grid">
-      <!-- PROYECTO 1 -->
-      <article class="card">
-        <div class="card-thumb">Miniatura Proyecto 01</div>
-        <div class="card-body">
-          <div class="tags">
-            <span class="tag">Branding</span>
-            <span class="tag">Identidad Visual</span>
-          </div>
-          <h3>Rediseño de Marca — Estudio Café</h3>
-          <p>Desarrollo de logotipo, paleta cromática, tipografía, packaging y guía de estilo completa en Figma.</p>
-          <a href="ENLACE_A_TU_ARCHIVO_FIGMA_1" target="_blank" class="card-link">Ver presentación en Figma →</a>
+    <section class="areas" id="areas">
+      <div class="wrap">
+        <div class="areas-head">
+          <h2>Qué hago</h2>
+          <p>Elige un área para ir directamente a ella en el portfolio.</p>
         </div>
-      </article>
-
-      <!-- PROYECTO 2 -->
-      <article class="card">
-        <div class="card-thumb">Miniatura Proyecto 02</div>
-        <div class="card-body">
-          <div class="tags">
-            <span class="tag">Editorial</span>
-            <span class="tag">Cartelería</span>
-          </div>
-          <h3>Campaña Cultural &amp; Festival</h3>
-          <p>Sistema gráfico modular para carteles, mupis urbanos, acreditaciones y piezas para redes sociales.</p>
-          <a href="ENLACE_A_TU_ARCHIVO_FIGMA_2" target="_blank" class="card-link">Ver presentación en Figma →</a>
-        </div>
-      </article>
-
-      <!-- PROYECTO 3 -->
-      <article class="card">
-        <div class="card-thumb">Miniatura Proyecto 03</div>
-        <div class="card-body">
-          <div class="tags">
-            <span class="tag">Diseño Digital</span>
-            <span class="tag">Social Media</span>
-          </div>
-          <h3>Sistema Visual para App &amp; RRSS</h3>
-          <p>Kit de componentes reutilizables en Figma, plantillas dinámicas y dirección de arte digital.</p>
-          <a href="ENLACE_A_TU_ARCHIVO_FIGMA_3" target="_blank" class="card-link">Ver presentación en Figma →</a>
-        </div>
-      </article>
-    </section>
-
-    <h2 id="figma-live" class="section-title">Explora mi portfolio interactivo</h2>
-    <section class="figma-showcase">
-      <p style="color: var(--muted);">Navega directamente por las diapositivas y prototipos de mi presentación en Figma sin salir de la web:</p>
-      
-     <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/design/0r7vNfZTZKHXwBpeBNJ60U/Sin-t%C3%ADtulo?node-id=0-1&embed-host=share" allowfullscreen></iframe>
-      
-    </section>
-
-    <footer>
-      <div>© 2026 Tu Nombre — Diseñador Gráfico</div>
-      <div>
-        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-        <a href="https://behance.net" target="_blank">Behance</a>
-        <a href="mailto:tuemail@ejemplo.com">Email</a>
+        <ul class="area-list">
+          <li><button class="area" type="button" data-section="branding"><span class="area-name">Branding</span><span class="area-desc">Identidad visual, papelería y merchandising</span></button></li>
+          <li><button class="area" type="button" data-section="editorial"><span class="area-name">Editorial</span><span class="area-desc">Libros, catálogos y revistas</span></button></li>
+          <li><button class="area" type="button" data-section="packaging"><span class="area-name">Packaging</span><span class="area-desc">Diseño de envases y producto</span></button></li>
+          <li><button class="area" type="button" data-section="ux-ui"><span class="area-name">UX/UI</span><span class="area-desc">Interfaces digitales y casos de estudio</span></button></li>
+        </ul>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <section class="viewer" id="portfolio">
+      <div class="wrap">
+        <div class="viewer-head">
+          <h2>Mi portfolio interactivo</h2>
+          <p>Navega por la presentación directamente desde aquí. Usa el botón de pantalla completa del visor para verla más grande.</p>
+        </div>
+
+        <div class="viewer-frame">
+          <div class="viewer-loading" aria-hidden="true">Cargando portfolio…</div>
+          <iframe
+            id="figma"
+            title="Portfolio de Andrea Orgaz en Figma"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+
+        <div class="viewer-foot">
+          <a class="btn btn-solid" id="figma-open" href="#" target="_blank" rel="noopener">Abrir en Figma</a>
+          <small>Si el visor no carga, ábrelo en Figma en una pestaña nueva.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contacto">
+    <div class="wrap">
+      <h2>¿Tienes un proyecto en mente?</h2>
+      <a class="mail" href="mailto:andrea.orgaz@hotmail.com">andrea.orgaz@hotmail.com</a>
+      <!-- Para añadir LinkedIn, descomenta y pon tu usuario:
+      <p style="margin-top:20px"><a href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener" style="color:#fff">LinkedIn</a></p>
+      -->
+      <div class="legal">
+        <span>© 2026 Andrea Orgaz. Diseño gráfico y UX/UI.</span>
+        <span>Madrid, España</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ====== CONFIGURACIÓN: edita solo esta parte ====== */
+    const FIGMA_FILE_KEY = "0r7vNfZTZKHXwBpeBNJ60U";
+    const FIGMA_FILE_NAME = "Sin-t%C3%ADtulo";
+
+    // node-id de cada sección en Figma (clic derecho en el frame > "Copy link", y copia lo que va tras node-id=).
+    // Formato con guion, por ejemplo "12-345". Si lo dejas vacío, se muestra el portfolio completo.
+    const SECTIONS = {
+      "branding":  "",
+      "editorial": "",
+      "packaging": "",
+      "ux-ui":     ""
+    };
+    const DEFAULT_NODE = "0-1";
+    /* ================================================== */
+
+    const iframe = document.getElementById("figma");
+    const openLink = document.getElementById("figma-open");
+    const loading = document.querySelector(".viewer-loading");
+
+    function figmaEmbedUrl(node) {
+      return `https://embed.figma.com/design/${FIGMA_FILE_KEY}/${FIGMA_FILE_NAME}?node-id=${node}&embed-host=share`;
+    }
+    function figmaOpenUrl(node) {
+      return `https://www.figma.com/design/${FIGMA_FILE_KEY}/${FIGMA_FILE_NAME}?node-id=${node}`;
+    }
+    function showNode(node) {
+      const n = node || DEFAULT_NODE;
+      iframe.src = figmaEmbedUrl(n);
+      openLink.href = figmaOpenUrl(n);
+    }
+
+    iframe.addEventListener("load", () => { loading.style.display = "none"; });
+    showNode(DEFAULT_NODE);
+
+    document.querySelectorAll(".area").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const node = SECTIONS[btn.dataset.section];
+        if (node) {
+          loading.style.display = "grid";
+          showNode(node);
+        }
+        document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  </script>
 </body>
 </html>
