@@ -144,6 +144,14 @@ h3 { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin-bottom:
 .card-meta span { color: var(--muted); font-size: .9rem; }
 .soon { border: 1.5px dashed var(--line); border-radius: 18px; padding: 36px; color: var(--muted); max-width: 520px; }
 .soon .btn { margin-top: 18px; }
+.project-accordions { display: grid; gap: 12px; }
+.project-accordion { border: 1px solid var(--line); border-radius: 16px; padding-inline: 22px; background: var(--bg-2); }
+.project-accordion summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; cursor: pointer; list-style: none; font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem); }
+.project-accordion summary::-webkit-details-marker { display: none; }
+.project-accordion summary::after { content: "+"; font-family: var(--sans); font-size: 1.5rem; color: var(--coral); }
+.project-accordion[open] summary::after { content: "−"; }
+.accordion-content { padding: 0 2px 22px; }
+.branding-carousel .ctrls { justify-content: flex-end; margin-bottom: 12px; }
 
 /* Figma completo */
 .figma { background: var(--bg-2); }

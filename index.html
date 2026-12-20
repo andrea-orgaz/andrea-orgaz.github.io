@@ -311,6 +311,7 @@
           title: "Branding",
           link: false,
           text: "Identidad visual, papelería y merchandising.",
+          groups: ["Over Impulse", "Creative Padel"],
           items: [
             {
               title: "Exterior",
@@ -330,6 +331,26 @@
             {
               title: "Camiseta",
               category: "Over Impulse",
+              cover: "overImpulse/camiseta-over-impulse.png",
+            },
+            {
+              title: "Exterior",
+              category: "Creative Padel",
+              cover: "overImpulse/exterior-over-impulse.png",
+            },
+            {
+              title: "Tarjeta de visita",
+              category: "Creative Padel",
+              cover: "overImpulse/tarjeta-de-visita.png",
+            },
+            {
+              title: "Tote bag",
+              category: "Creative Padel",
+              cover: "overImpulse/tote-over-impulse.png",
+            },
+            {
+              title: "Camiseta",
+              category: "Creative Padel",
               cover: "overImpulse/camiseta-over-impulse.png",
             },
           ],
@@ -362,19 +383,19 @@
               cover: "editorial/editorial-matrix.jpg",
             },
             {
-              title: "Triptico Loreal",
+              title: "Encuentro",
               category: "Folletos",
-              cover: "editorial/editorial-loreal.jpg",
+              cover: "editorial/editorial-revista.jpg",
             },
             {
               title: "El futuro lo escribimos juntos",
-              category: "Diptico",
+              category: "Dípticos",
               cover: "editorial/diptico.png",
             },
             {
-              title: "Encuentro",
-              category: "Revistas",
-              cover: "editorial/editorial-revista.jpg",
+              title: "Tríptico Loreal",
+              category: "Trípticos",
+              cover: "editorial/editorial-loreal.jpg",
             },
             {
               title: "Garantía Profesional",
@@ -441,24 +462,42 @@
         sec.id = id;
 
         let body;
-        if (items.length) {
-          body =
-            `<div class="track" tabindex="0" aria-label="Proyectos de ${esc(area.title)}">` +
-            items
-              .map((p, i) => {
-                const linked = area.link !== false && p.node;
-                const tag = linked ? "button" : "div";
-                return `
-                <${tag} class="card${linked ? "" : " static"}" ${linked ? `type="button" data-i="${i}" aria-label="Ver proyecto ${esc(p.title)}"` : ""}>
+        const renderTrack = (trackItems, label) =>
+          `<div class="track" tabindex="0" aria-label="${esc(label)}">` +
+          trackItems
+            .map((p) => {
+              const linked = area.link !== false && p.node;
+              const tag = linked ? "button" : "div";
+              return `
+                <${tag} class="card${linked ? "" : " static"}" ${linked ? `type="button" data-i="${items.indexOf(p)}" aria-label="Ver proyecto ${esc(p.title)}"` : ""}>
                   <div class="cover">
                     ${p.cover ? `<img src="${esc(p.cover)}" alt="${linked ? "" : esc(p.title)}" loading="lazy" onerror="this.remove()">` : ""}
                     ${p.cover ? "" : `<b>${esc(p.title)}</b>`}
                   </div>
                   <div class="card-meta"><strong>${esc(p.title)}</strong><span>${esc(p.category || "")}</span></div>
                 </${tag}>`;
-              })
-              .join("") +
-            `</div>`;
+            })
+            .join("") +
+          `</div>`;
+
+        if (area.groups) {
+          body = `<div class="project-accordions">${area.groups
+            .map((group) => {
+              const groupItems = items.filter((p) => p.category === group);
+              const content = groupItems.length
+                ? `<div class="branding-carousel">
+                    ${groupItems.length > 1 ? `<div class="ctrls"><button type="button" data-dir="-1" aria-label="Anterior">&larr;</button><span class="count" aria-live="polite">${pad(1)} / ${pad(groupItems.length)}</span><button type="button" data-dir="1" aria-label="Siguiente">&rarr;</button></div>` : ""}
+                    ${renderTrack(groupItems, `Proyectos de ${group}`)}
+                  </div>`
+                : `<div class="soon"><p>Estoy preparando los proyectos de ${esc(group)}.</p></div>`;
+              return `<details class="project-accordion" name="branding-projects">
+                <summary>${esc(group)}</summary>
+                <div class="accordion-content">${content}</div>
+              </details>`;
+            })
+            .join("")}</div>`;
+        } else if (items.length) {
+          body = renderTrack(items, `Proyectos de ${area.title}`);
         } else {
           body = `<div class="soon">
           <p>Estoy preparando los proyectos de ${esc(area.title)}.</p>
@@ -468,17 +507,19 @@
         sec.innerHTML = `<div class="wrap">
         <div class="area-head">
           <div><h2>${esc(area.title)}</h2><p>${esc(area.text)}</p></div>
-          ${items.length > 1 ? `<div class="ctrls"><button type="button" data-dir="-1" aria-label="Anterior">&larr;</button><span class="count" aria-live="polite">${pad(1)} / ${pad(items.length)}</span><button type="button" data-dir="1" aria-label="Siguiente">&rarr;</button></div>` : ""}
+          ${items.length > 1 && !area.groups ? `<div class="ctrls"><button type="button" data-dir="-1" aria-label="Anterior">&larr;</button><span class="count" aria-live="polite">${pad(1)} / ${pad(items.length)}</span><button type="button" data-dir="1" aria-label="Siguiente">&rarr;</button></div>` : ""}
         </div>
         ${body}
       </div>`;
         areas.appendChild(sec);
 
-        const track = sec.querySelector(".track");
-        if (track && items.length > 1) {
-          const count = sec.querySelector(".count");
+        sec.querySelectorAll(".track").forEach((track) => {
+          const carousel = track.closest(".branding-carousel") || sec;
+          const trackItems = track.querySelectorAll(".card");
+          if (trackItems.length < 2) return;
+          const count = carousel.querySelector(".count");
           const step = () => track.querySelector(".card").offsetWidth + 20;
-          sec.querySelectorAll("[data-dir]").forEach((b) =>
+          carousel.querySelectorAll("[data-dir]").forEach((b) =>
             b.addEventListener("click", () =>
               track.scrollBy({
                 left: step() * Number(b.dataset.dir),
@@ -494,17 +535,17 @@
             const atEnd =
               track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
             const last = atEnd
-              ? items.length
+              ? trackItems.length
               : Math.min(
-                  items.length,
+                  trackItems.length,
                   Math.round(track.scrollLeft / step()) + visible,
                 );
-            count.textContent = `${pad(last)} / ${pad(items.length)}`;
+            count.textContent = `${pad(last)} / ${pad(trackItems.length)}`;
           };
           track.addEventListener("scroll", updateCount, { passive: true });
           window.addEventListener("resize", updateCount);
           updateCount();
-        }
+        });
 
         sec.querySelectorAll(".card:not(.static)").forEach(card => {
           card.addEventListener("click", () =>
