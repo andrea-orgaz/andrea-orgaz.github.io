@@ -510,7 +510,7 @@
                     ${renderTrack(groupItems, `Proyectos de ${group}`)}
                   </div>`
                 : `<div class="soon"><p>Estoy preparando los proyectos de ${esc(group)}.</p></div>`;
-              return `<details class="project-accordion" name="branding-projects">
+              return `<details class="project-accordion">
                 <summary>${esc(group)}</summary>
                 <div class="accordion-content">${content}</div>
               </details>`;
@@ -533,12 +533,22 @@
       </div>`;
         areas.appendChild(sec);
 
+        sec.querySelectorAll(".project-accordion").forEach((accordion) => {
+          accordion.addEventListener("toggle", () => {
+            if (!accordion.open) return;
+            sec.querySelectorAll(".project-accordion[open]").forEach((other) => {
+              if (other !== accordion) other.open = false;
+            });
+          });
+        });
+
         sec.querySelectorAll(".track").forEach((track) => {
           const carousel = track.closest(".branding-carousel") || sec;
           const trackItems = track.querySelectorAll(".card");
           if (trackItems.length < 2) return;
           const count = carousel.querySelector(".count");
-          const step = () => track.querySelector(".card").offsetWidth + 20;
+          const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+          const step = () => track.querySelector(".card").offsetWidth + gap();
           carousel.querySelectorAll("[data-dir]").forEach((b) =>
             b.addEventListener("click", () =>
               track.scrollBy({
@@ -550,7 +560,7 @@
           const updateCount = () => {
             const visible = Math.max(
               1,
-              Math.floor((track.clientWidth + 20) / step()),
+              Math.floor((track.clientWidth + gap()) / step()),
             );
             const atEnd =
               track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
