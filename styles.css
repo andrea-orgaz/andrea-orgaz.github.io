@@ -131,6 +131,7 @@ h3 { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin-bottom:
 .area-head p { color: var(--muted); margin-top: 8px; max-width: 30em; }
 .ctrls { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--muted); }
 .ctrls button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; cursor: pointer; font-size: 1.1rem; transition: background .2s, border-color .2s; }
+.ctrls button[hidden] { display: none; }
 .ctrls button:hover { background: #fff; color: #14112e; border-color: #fff; }
 .track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; scrollbar-width: thin; scrollbar-color: var(--cobalt) transparent; }
 .card { flex: 0 0 min(360px, 78vw); scroll-snap-align: start; text-align: left; background: none; border: 0; cursor: pointer; }
@@ -222,7 +223,6 @@ dialog::backdrop { background: rgba(5, 4, 18, .82); backdrop-filter: blur(4px); 
   .card-meta span { font-size: .82rem; }
   .ctrls { gap: 8px; }
   .ctrls button { width: 42px; height: 42px; }
-  .ctrls .count { display: none; }
   .branding-carousel .ctrls { margin-bottom: 8px; }
   .soon { padding: 24px; }
   .modal { padding: 12px; }

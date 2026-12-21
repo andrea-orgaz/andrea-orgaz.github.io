@@ -443,7 +443,6 @@
         `https://embed.figma.com/design/${FIGMA_FILE_KEY}/${FIGMA_FILE_NAME}?node-id=${n}&embed-host=share`;
       const openUrl = (n) =>
         `https://www.figma.com/design/${FIGMA_FILE_KEY}/${FIGMA_FILE_NAME}?node-id=${n}`;
-      const pad = (n) => String(n).padStart(2, "0");
       const esc = (s) =>
         String(s).replace(
           /[&<>"]/g,
@@ -506,7 +505,7 @@
               const groupItems = items.filter((p) => p.category === group);
               const content = groupItems.length
                 ? `<div class="branding-carousel">
-                    ${groupItems.length > 1 ? `<div class="ctrls"><button type="button" data-dir="-1" aria-label="Anterior">&larr;</button><span class="count" aria-live="polite">${pad(1)} / ${pad(groupItems.length)}</span><button type="button" data-dir="1" aria-label="Siguiente">&rarr;</button></div>` : ""}
+                    ${groupItems.length > 1 ? `<div class="ctrls"><button type="button" data-dir="-1" aria-label="Anterior">&larr;</button><button type="button" data-dir="1" aria-label="Siguiente">&rarr;</button></div>` : ""}
                     ${renderTrack(groupItems, `Proyectos de ${group}`)}
                   </div>`
                 : `<div class="soon"><p>Estoy preparando los proyectos de ${esc(group)}.</p></div>`;
@@ -527,7 +526,7 @@
         sec.innerHTML = `<div class="wrap">
         <div class="area-head">
           <div><h2>${esc(area.title)}</h2><p>${esc(area.text)}</p></div>
-          ${items.length > 1 && !area.groups ? `<div class="ctrls"><button type="button" data-dir="-1" aria-label="Anterior">&larr;</button><span class="count" aria-live="polite">${pad(1)} / ${pad(items.length)}</span><button type="button" data-dir="1" aria-label="Siguiente">&rarr;</button></div>` : ""}
+          ${items.length > 1 && !area.groups ? `<div class="ctrls"><button type="button" data-dir="-1" aria-label="Anterior">&larr;</button><button type="button" data-dir="1" aria-label="Siguiente">&rarr;</button></div>` : ""}
         </div>
         ${body}
       </div>`;
@@ -546,7 +545,8 @@
           const carousel = track.closest(".branding-carousel") || sec;
           const trackItems = track.querySelectorAll(".card");
           if (trackItems.length < 2) return;
-          const count = carousel.querySelector(".count");
+          const previous = carousel.querySelector('[data-dir="-1"]');
+          const next = carousel.querySelector('[data-dir="1"]');
           const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
           const step = () => track.querySelector(".card").offsetWidth + gap();
           carousel.querySelectorAll("[data-dir]").forEach((b) =>
@@ -557,24 +557,19 @@
               }),
             ),
           );
-          const updateCount = () => {
-            const visible = Math.max(
-              1,
-              Math.floor((track.clientWidth + gap()) / step()),
-            );
+          const updateControls = () => {
             const atEnd =
               track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-            const last = atEnd
-              ? trackItems.length
-              : Math.min(
-                  trackItems.length,
-                  Math.round(track.scrollLeft / step()) + visible,
-                );
-            count.textContent = `${pad(last)} / ${pad(trackItems.length)}`;
+            previous.hidden = track.scrollLeft <= 4;
+            next.hidden = atEnd;
           };
-          track.addEventListener("scroll", updateCount, { passive: true });
-          window.addEventListener("resize", updateCount);
-          updateCount();
+          track.addEventListener("scroll", updateControls, { passive: true });
+          const accordion = track.closest(".project-accordion");
+          accordion?.addEventListener("toggle", () =>
+            requestAnimationFrame(updateControls),
+          );
+          window.addEventListener("resize", updateControls);
+          updateControls();
         });
 
         sec.querySelectorAll(".card:not(.static)").forEach(card => {
