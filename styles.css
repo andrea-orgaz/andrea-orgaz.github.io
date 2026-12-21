@@ -212,6 +212,7 @@ dialog::backdrop { background: rgba(5, 4, 18, .82); backdrop-filter: blur(4px); 
   .index-name { font-size: clamp(1.65rem, 8vw, 2.2rem); }
   .index-desc { font-size: .88rem; }
   .area-head { align-items: flex-start; }
+  .area-head > .ctrls { margin-left: auto; }
   .project-accordion { padding-inline: 14px; }
   .project-accordion summary { gap: 10px; padding-block: 16px; font-size: clamp(1.25rem, 6vw, 1.65rem); }
   .accordion-content { padding: 0 0 16px; }
