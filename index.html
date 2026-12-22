@@ -79,8 +79,8 @@
             <h1>Portfolio</h1>
           </div>
           <p class="hero-sub">
-            Diseño gráfico y UX/UI.
-            Creando identidades visuales y experiencias digitales que conectan.
+            Diseño gráfico y UX/UI.<br>
+            <p>Creando identidades visuales y experiencias digitales que conectan.</p>
           </p>
           <div class="cta">
             <a class="btn btn-solid" href="#trabajos">Ver trabajos</a>
@@ -140,6 +140,8 @@
                 <li><span class="app ai" aria-hidden="true">Ai</span><span>Adobe Illustrator</span></li>
                 <li><span class="app ps" aria-hidden="true">Ps</span><span>Adobe Photoshop</span></li>
                 <li><span class="app id" aria-hidden="true">Id</span><span>Adobe InDesign</span></li>
+                <li><span class="app xd" aria-hidden="true">Xd</span><span>Adobe XD</span></li>
+                <li><span class="app pr" aria-hidden="true">Pr</span><span>Adobe Premiere Pro</span></li>
                 <li>
                   <svg class="ico" viewBox="0 0 16 24" aria-hidden="true"><path d="M4 0h4v8H4a4 4 0 010-8z" fill="#F24E1E"/><path d="M8 0h4a4 4 0 010 8H8z" fill="#FF7262"/><path d="M4 8h4v8H4a4 4 0 010-8z" fill="#A259FF"/><circle cx="12" cy="12" r="4" fill="#1ABCFE"/><path d="M4 16h4v4a4 4 0 11-4-4z" fill="#0ACF83"/></svg>
                   <span>Figma</span>
@@ -178,13 +180,13 @@
                 ><span class="index-desc">Libros, publicaciones, revistas y carteles</span></a
               >
             </li>
-            <li>
+            <!-- <li>
               <a href="#packaging"
                 ><span class="index-num">04</span
                 ><span class="index-name">Packaging</span
                 ><span class="index-desc">Diseño de envases y producto</span></a
               >
-            </li>
+            </li> -->
           </ol>
         </div>
       </section>
@@ -255,6 +257,9 @@
           </div>
         </div>
           <div class="marquee" aria-hidden="true">
+            <div class="marquee-group"><span>Branding</span><span>Editorial</span><span>Packaging</span><span>UX/UI</span><span>Identidad visual</span></div>
+            <div class="marquee-group"><span>Branding</span><span>Editorial</span><span>Packaging</span><span>UX/UI</span><span>Identidad visual</span></div>
+            <div class="marquee-group"><span>Branding</span><span>Editorial</span><span>Packaging</span><span>UX/UI</span><span>Identidad visual</span></div>
             <div class="marquee-group"><span>Branding</span><span>Editorial</span><span>Packaging</span><span>UX/UI</span><span>Identidad visual</span></div>
             <div class="marquee-group"><span>Branding</span><span>Editorial</span><span>Packaging</span><span>UX/UI</span><span>Identidad visual</span></div>
           </div>
@@ -338,24 +343,29 @@
               cover: "overImpulse/camiseta-over-impulse.png",
             },
             {
-              title: "Exterior",
+              title: "Tarjeta",
               category: "Creative Padel",
-              cover: "overImpulse/exterior-over-impulse.png",
+              cover: "padel/mockup-tarjetas-padel.jpg",
             },
             {
-              title: "Tarjeta de visita",
+              title: "Tríptico",
               category: "Creative Padel",
-              cover: "overImpulse/tarjeta-de-visita.png",
+              cover: "padel/mockup-triptico-padel.jpg",
             },
             {
-              title: "Tote bag",
+              title: "Revista",
               category: "Creative Padel",
-              cover: "overImpulse/tote-over-impulse.png",
+              cover: "padel/Mockup-revista.jpg",
             },
             {
               title: "Camiseta",
               category: "Creative Padel",
-              cover: "overImpulse/camiseta-over-impulse.png",
+              cover: "padel/camiseta-padel.jpg",
+            },
+            {
+              title: "Lanyard",
+              category: "Creative Padel",
+              cover: "padel/Lanyard-Creative-Padel.jpg",
             },
           ],
         },
@@ -378,7 +388,15 @@
             },
             {
               title: "Creative Padel",
-              cover: "logo/creative-padel.jpg",
+              cover: "logo/logo-padel-azul.jpg",
+            },
+            {
+              title: "Vallumbra",
+              cover: "logo/logo_copa_vallumbra.jpg",
+            },
+            {
+              title: "AMED",
+              cover: "logo/logo-AEMED.jpg",
             },
           ],
         },
@@ -395,7 +413,7 @@
             {
               title: "Relatos del Sol Naciente",
               category: "Libros",
-              cover: "editorial/editorial-libro.jpg",
+              cover: "editorial/libro-relatos.jpg",
             },
             {
               title: "Matrix around the world",
@@ -403,44 +421,29 @@
               cover: "editorial/editorial-matrix.jpg",
             },
             {
-              title: "Encuentro",
-              category: "Folletos",
-              cover: "editorial/editorial-revista.jpg",
-            },
-            {
-              title: "El futuro lo escribimos juntos",
-              category: "Dípticos",
-              cover: "editorial/diptico.png",
-            },
-            {
               title: "Tríptico Jardiser",
               category: "Trípticos",
               cover: "editorial/triptico-jardiser.jpg",
             },
             {
-              title: "Garantía Profesional",
-              category: "Carteles",
-              cover: "editorial/cartel_1.png",
+              title: "Portfolio",
+              category: "Portfolios",
+              cover: "editorial/porfolio-graficas.jpg",
             },
             {
-              title: "Plan de discapacidad",
-              category: "Carteles",
-              cover: "editorial/cartel_2.png",
-            },
-              {
-              title: "Carpeta ICO",
-              category: "Carpetas",
-              cover: "editorial/carpeta-ico.png",
+              title: "Calendario",
+              category: "Calendarios",
+              cover: "editorial/calendario.jpg",
             },
           ],
         },
-        packaging: {
-          title: "Packaging",
-          text: "Diseño de envases y producto.",
-          items: [
-            // { title: "Nombre del proyecto", category: "Envases", node: "", cover: "" },
-          ],
-        },
+        // packaging: {
+        //   title: "Packaging",
+        //   text: "Diseño de envases y producto.",
+        //   items: [
+        //     // { title: "Nombre del proyecto", category: "Envases", node: "", cover: "" },
+        //   ],
+        // },
       };
       /* =================================================================== */
 

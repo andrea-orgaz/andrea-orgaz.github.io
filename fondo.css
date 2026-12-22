@@ -238,3 +238,32 @@ section::after {
   .hero .cta::after,
   .about-grid::after { display: none; }
 }
+
+/* ---------- Marquee: círculo pequeño centrado entre palabras ---------- */
+.marquee-group {
+  min-width: 0;                  /* mide solo lo que ocupa su contenido */
+  justify-content: flex-start;
+  gap: 0;
+  padding-inline: 0;
+}
+.marquee-group span {
+  display: inline-flex;
+  align-items: center;
+}
+.marquee-group span::after {
+  content: "";
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-inline: 48px;           /* mismo espacio a cada lado del círculo */
+  background: var(--ln-circle) center / 100% 100% no-repeat;
+  opacity: .9;
+}
+
+@media (max-width: 600px) {
+  .marquee-group span::after {
+    width: 11px;
+    height: 11px;
+    margin-inline: 28px;
+  }
+}
