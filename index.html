@@ -573,9 +573,7 @@
           };
           track.addEventListener("scroll", updateControls, { passive: true });
           const accordion = track.closest(".project-accordion");
-          accordion?.addEventListener("toggle", () =>
-            requestAnimationFrame(updateControls),
-          );
+          accordion?.addEventListener("toggle", updateControls);
           window.addEventListener("resize", updateControls);
           updateControls();
         });
